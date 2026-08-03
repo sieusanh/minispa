@@ -102,7 +102,6 @@ export function runRealtimeBookings(
       },
       (payload) => {
         const { eventType, new: newRow, old: oldRow } = payload;
-
         if (eventType === 'INSERT') {
           const booking = transformBookingOutput(
             toCamel<Booking>(newRow as Booking)
