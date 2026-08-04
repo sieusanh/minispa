@@ -760,7 +760,6 @@ export function BookingDrawer({
   const [form, setForm] = useState<Partial<Booking>>(EMPTY_DRAFT);
   const [errs, setErrs] = useState<Partial<Record<keyof Booking, string>>>({});
   const [conflict, setConflict] = useState(false);
-  const savingRef = useRef(false);
 
   function upd<K extends keyof Booking>(k: K, v: Booking[K]) {
     setForm((p) => ({ ...p, [k]: v }));
@@ -780,15 +779,12 @@ export function BookingDrawer({
   }
 
   function handleSave() {
-    if (savingRef.current || isSaving) return;
-
     if (!validate()) return;
     if (checkConflict(form, bookings)) {
       setConflict(true);
       return;
     }
 
-    savingRef.current = true;
     const savedBooking = { ...form };
     savedBooking.status = deriveStatus(savedBooking);
     savedBooking.date = date;
@@ -1042,7 +1038,6 @@ export function BookingEditDrawer({
   const [errs, setErrs] = useState<Partial<Record<keyof Booking, string>>>({});
   const [conflict, setConflict] = useState(false);
   const [delOpen, setDelOpen] = useState(false);
-  const savingRef = useRef(false);
 
   const svc = SERVICES.find((s) => s.id === form.serviceId);
   const member = staff.find((s) => s.id === form.staffId);
@@ -1069,15 +1064,12 @@ export function BookingEditDrawer({
   }
 
   function handleSave() {
-    if (savingRef.current || isSaving) return;
-
     if (!validate()) return;
     if (checkConflict(form, bookings)) {
       setConflict(true);
       return;
     }
 
-    savingRef.current = true;
     const savedBooking = { ...form };
     savedBooking.status = deriveStatus(savedBooking);
     onSave(savedBooking);
