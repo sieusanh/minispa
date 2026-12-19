@@ -96,7 +96,6 @@ interface SheetFooterProps extends React.ComponentProps<'div'> {
 }
 
 function SheetFooter({ className, readOnly, ...props }: SheetFooterProps) {
-  console.log('=========== SheetFooter readOnly ', readOnly);
   return (
     <div
       data-slot="sheet-footer"

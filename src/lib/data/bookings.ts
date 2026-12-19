@@ -153,7 +153,7 @@ export async function upsertBooking(
     .upsert(booking)
     .select()
     .single();
-  console.log('=========== db error ', error);
+  //   console.log('=========== db error ', error);
   if (error) throw error;
 
   //   updateTag(CACHE_TAG.BOOKINGS_BY_DATE);

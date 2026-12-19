@@ -129,7 +129,7 @@ export function runRealtimeBookings(
     )
     .subscribe((status) => {
       if (status === 'SUBSCRIBED') {
-        console.log(`[Realtime] subscribed to bookings-${bookingDate}`);
+        // console.log(`[Realtime] subscribed to bookings-${bookingDate}`);
       }
     });
 

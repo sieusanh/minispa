@@ -68,6 +68,7 @@ import {
   TOTAL_WIDTH_PX,
   HOUR_WIDTH_PX,
   HOUR_HEIGHT_PX,
+  MINUTE_HEIGHT_PX,
 } from '@/constants/time';
 import {
   checkConflict,
@@ -86,6 +87,8 @@ import {
   getToday,
   getTZOffsetMins,
   getTodayString,
+  getWorkingMinutes,
+  msToNextMinute,
 } from '@/utils/time';
 import { formatPrice } from '@/utils/price';
 import {
@@ -541,6 +544,8 @@ export function BookingTimeline({
   //     </div>
   //   );
 
+  const curMinsCount = useWorkingMinutes(); // state: updates every minute
+
   // Current
   const totalHeight = MOBILE_HOUR_MARKS.length * HOUR_HEIGHT_PX;
   return isMobile ? (
@@ -631,6 +636,14 @@ export function BookingTimeline({
               </div>
             ))}
           </div>
+
+          {/* Current time breakline */}
+          {curMinsCount !== null && (
+            <div
+              className="absolute border-b border-[#7C6AF7] bg-secondary/40 w-[364px]"
+              style={{ height: MINUTE_HEIGHT_PX * curMinsCount }}
+            />
+          )}
 
           {/* Layer 2: bed columns with bookings — overlaid on top of the grid */}
           <div className="absolute inset-0 flex z-10">
@@ -1759,7 +1772,6 @@ export function Scheduler({
   useEffect(() => {
     const recomputeStatuses = () => {
       const now = new Date();
-      console.log('========== useEffect now ', now);
 
       setBookings((prev) =>
         prev.map((b) => ({ ...b, status: deriveStatus(b, now) }))
@@ -1944,4 +1956,25 @@ export function Scheduler({
       />
     </div>
   );
+}
+
+export function useWorkingMinutes(): number | null {
+  const [curMinsCount, setCurMinsCount] = useState<number | null>(() =>
+    getWorkingMinutes()
+  );
+
+  useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      setCurMinsCount(getWorkingMinutes()); // inside a timer callback: allowed
+      timeoutId = setTimeout(tick, msToNextMinute());
+    };
+
+    timeoutId = setTimeout(tick, msToNextMinute());
+
+    return () => clearTimeout(timeoutId);
+  }, []);
+
+  return curMinsCount;
 }

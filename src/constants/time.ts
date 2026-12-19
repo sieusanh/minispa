@@ -1,5 +1,8 @@
 /** TIMELINE */
 
+export const START_WORKING_HOUR = 8;
+export const END_WORKING_HOUR = 22;
+
 export const TIMELINE_START_MIN = 8 * 60;
 // export const TIMELINE_TOTAL_MIN = 12 * 60;
 // export const TIMELINE_TOTAL_MIN = 14 * 60;
@@ -15,4 +18,5 @@ export const TIMELINE_TOTAL_MIN = TIMELINE_END_MIN - TIMELINE_START_MIN; // 840
 export const HOUR_WIDTH_PX = 98; // px per hour
 // export const HOUR_HEIGHT_PX = 72; // px per hour
 export const HOUR_HEIGHT_PX = 104; // px per hour
+export const MINUTE_HEIGHT_PX = 1.7; // px per minute
 export const TOTAL_WIDTH_PX = (TIMELINE_TOTAL_MIN / 60) * HOUR_WIDTH_PX; // 1680px

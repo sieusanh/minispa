@@ -3,6 +3,8 @@ import {
   TIMELINE_START_MIN,
   HOUR_WIDTH_PX,
   HOUR_HEIGHT_PX,
+  START_WORKING_HOUR,
+  END_WORKING_HOUR,
 } from '@/constants/time';
 import { SERVICES } from '@/constants/config';
 import { isSameDay, parse, differenceInMinutes, parseISO } from 'date-fns';
@@ -167,4 +169,16 @@ export function durationToWidthPx(durationMin: number): number {
 // duration in minutes → height in px
 export function durationToHeightPx(durationMin: number): number {
   return (durationMin / 60) * HOUR_HEIGHT_PX;
+}
+
+export function getWorkingMinutes(now: Date = new Date()): number | null {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const start = START_WORKING_HOUR * 60;
+  const end = END_WORKING_HOUR * 60;
+  return mins >= start && mins < end ? mins - start + 1 : null;
+}
+
+// Delay until just after the next clock-minute boundary
+export function msToNextMinute(now: Date = new Date()): number {
+  return 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50;
 }
