@@ -1692,8 +1692,8 @@ export function Scheduler({
   const [isSaving, startSaving] = useTransition();
   const [isDeleting, startDeleting] = useTransition();
   const bookingsRef = useRef(bookings);
-  //   const readOnly = userRole !== UserRole.ADMIN;
-  const readOnly = true;
+  // const readOnly = userRole !== UserRole.ADMIN;
+  const readOnly = false;
 
   useEffect(() => {
     const { supabase, channel } = runRealtimeBookings(
