@@ -1679,7 +1679,8 @@ export function Scheduler({
   const [isSaving, startSaving] = useTransition();
   const [isDeleting, startDeleting] = useTransition();
   const bookingsRef = useRef(bookings);
-  const readOnly = userRole !== UserRole.ADMIN;
+  //   const readOnly = userRole !== UserRole.ADMIN;
+  const readOnly = true;
 
   useEffect(() => {
     const { supabase, channel } = runRealtimeBookings(
@@ -1875,7 +1876,7 @@ export function Scheduler({
             disabled={readOnly}
           />
         </div>
-        <NowVacancy bookings={bookings} />
+        {/* <NowVacancy bookings={bookings} /> */}
         <Button
           size="sm"
           onClick={() => setCreateOpen(true)}

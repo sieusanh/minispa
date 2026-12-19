@@ -27,33 +27,33 @@ export default async function proxy(req: NextRequest) {
     const token = req.cookies.get('access_token')?.value;
 
     // 4. Redirect to /login if the user is not authenticated
-    if (!token) {
-      return NextResponse.redirect(new URL('/login', req.nextUrl));
-    }
+    // if (!token) {
+    //   return NextResponse.redirect(new URL('/login', req.nextUrl));
+    // }
 
-    const payload = await verifyToken(token);
+    // const payload = await verifyToken(token);
 
-    if (!payload) {
-      return NextResponse.redirect(new URL('/login', req.nextUrl));
-    }
+    // if (!payload) {
+    //   return NextResponse.redirect(new URL('/login', req.nextUrl));
+    // }
 
-    const { id, name, role, username } = payload;
+    // const { id, name, role, username } = payload;
 
-    if (isProtectedRoute && !id) {
-      return NextResponse.redirect(new URL('/login', req.nextUrl));
-    }
+    // if (isProtectedRoute && !id) {
+    //   return NextResponse.redirect(new URL('/login', req.nextUrl));
+    // }
 
-    // 5. Clone the request and inject user profile claims into custom headers
-    requestHeaders.set('x-user-id', id as string);
-    requestHeaders.set('x-user-username', username as string);
-    requestHeaders.set('x-user-name', encodeURIComponent(name as string));
-    requestHeaders.set('x-user-role', role as string);
+    // // 5. Clone the request and inject user profile claims into custom headers
+    // requestHeaders.set('x-user-id', id as string);
+    // requestHeaders.set('x-user-username', username as string);
+    // requestHeaders.set('x-user-name', encodeURIComponent(name as string));
+    // requestHeaders.set('x-user-role', role as string);
 
-    if (!id) {
-      return NextResponse.redirect(new URL('/login', req.nextUrl));
-    }
+    // if (!id) {
+    //   return NextResponse.redirect(new URL('/login', req.nextUrl));
+    // }
 
-    await setServerCookie('username', username as string);
+    // await setServerCookie('username', username as string);
 
     // 6. Proceed if the user is authenticated
     return NextResponse.next({

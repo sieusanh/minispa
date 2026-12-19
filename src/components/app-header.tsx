@@ -44,49 +44,49 @@ export default function AppHeader({
         <span className="text-primary text-base">✦</span>
         <span className="hidden md:block">Tiệm Gội Đầu Dưỡng Sinh</span>
       </Link>
-      {isAuthenticated && (
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <div
-            className="size-8 rounded-full flex items-center justify-center text-xs font-semibold bg-primary text-primary-foreground"
-            // onClick={() => setIsOpen((prev) => !prev)}
-            onClick={() => setIsOpen(true)}
-            style={{ cursor: 'pointer' }}
-          >
-            {username.slice(0, 2)}
-          </div>
-          {isOpen && (
-            <div ref={popupRef} className="popup-overlay">
-              <div className="popup-content">
-                <h2 style={{ color: 'Aquamarine' }}>Tài khoản</h2>
-                <form
-                  action={() => {
-                    logoutAction();
-                    setIsOpen(false);
-                  }}
-                >
-                  <button
-                    type="submit"
-                    style={{ cursor: 'pointer', color: 'DarkTurquoise' }}
-                  >
-                    Đăng xuất
-                  </button>
-                </form>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  style={{
-                    cursor: 'pointer',
-                    color: 'grey',
-                    marginTop: '20px',
-                  }}
-                >
-                  X
-                </button>
-              </div>
-            </div>
-          )}
+      {/* {isAuthenticated && ( */}
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        {/* <div
+          className="size-8 rounded-full flex items-center justify-center text-xs font-semibold bg-primary text-primary-foreground"
+          // onClick={() => setIsOpen((prev) => !prev)}
+          onClick={() => setIsOpen(true)}
+          style={{ cursor: 'pointer' }}
+        >
+          {username.slice(0, 2)}
         </div>
-      )}
+        {isOpen && (
+          <div ref={popupRef} className="popup-overlay">
+            <div className="popup-content">
+              <h2 style={{ color: 'Aquamarine' }}>Tài khoản</h2>
+              <form
+                action={() => {
+                  logoutAction();
+                  setIsOpen(false);
+                }}
+              >
+                <button
+                  type="submit"
+                  style={{ cursor: 'pointer', color: 'DarkTurquoise' }}
+                >
+                  Đăng xuất
+                </button>
+              </form>
+              <button
+                onClick={() => setIsOpen(false)}
+                style={{
+                  cursor: 'pointer',
+                  color: 'grey',
+                  marginTop: '20px',
+                }}
+              >
+                X
+              </button>
+            </div>
+          </div>
+        )} */}
+      </div>
+      {/* )} */}
     </header>
   );
 }

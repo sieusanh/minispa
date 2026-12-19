@@ -28,10 +28,10 @@ export default async function RootPage() {
   //     redirect('/revenue'); // → (technician) route group, or /bookings
   //   }
 
-  // Protect page at server level
-  if (!cookieStore.has('access_token')) {
-    redirect('/login');
-  }
+  //   // Protect page at server level
+  //   if (!cookieStore.has('access_token')) {
+  //     redirect('/login');
+  //   }
 
   // No valid role found — fail safe
   redirect('/bookings');

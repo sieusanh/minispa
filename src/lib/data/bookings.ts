@@ -76,7 +76,7 @@ export async function findBookingsByDate(
   //   console.log('========= findBookingsByDate bookingDate ', bookingDate);
 
   const supabase: SupabaseClient = createAdminClient();
-  let query = supabase
+  const query = supabase
     .from(TABLE_NAMES.BOOKINGS)
     .select('*')
     // .eq('date', bookingDate)
@@ -84,9 +84,9 @@ export async function findBookingsByDate(
     .eq('is_active', true);
   //   .single();
 
-  if (staffId !== ADMIN.id) {
-    query = query.eq('staff_id', staffId);
-  }
+  //   if (staffId !== ADMIN.id) {
+  //     query = query.eq('staff_id', staffId);
+  //   }
 
   const { data, error } = await query;
 

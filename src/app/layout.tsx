@@ -72,11 +72,13 @@ export default async function RootLayout({
         >
           <div className="min-h-screen bg-background">
             <AppHeader isAuthenticated={isAuthenticated} username={username!} />
-            {isAuthenticated && <Sidebar nav={APP_NAV} />}
+            {/* {isAuthenticated && <Sidebar nav={APP_NAV} />} */}
+            <Sidebar nav={APP_NAV} />
             <main className="md:ml-60 min-h-[calc(100vh-3.5rem)] pb-16 md:pb-0">
               {children}
             </main>
-            {isAuthenticated && <BottomNav nav={APP_NAV} />}
+            {/* {isAuthenticated && <BottomNav nav={APP_NAV} />} */}
+            <BottomNav nav={APP_NAV} />
           </div>
         </ThemeProvider>
       </body>
